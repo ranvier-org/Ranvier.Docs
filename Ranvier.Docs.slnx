@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="Build/Build.fsproj" />
+  <Project Path="tests/examples/metadata/MetadataTests.fsproj" />
   <Project Path="src/Ranvier.Docs.Site/Ranvier.Docs.Site.fsproj" />
   <Project Path="src/Ranvier.Docs.Examples/Ranvier.Docs.Examples.fsproj" />
   <Project Path="src/Nacara.Plugin.Ranvier/Nacara.Plugin.Ranvier.fsproj" />

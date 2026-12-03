@@ -41,7 +41,7 @@ export async function acquireSources(options = {}) {
       await git(directory, ['remote', 'add', 'origin', remote]);
     }
     if (previous && (previous.repository !== source.repository || previous.ref !== source.ref) && !refresh) {
-      throw new Error(`${source.id}: registry differs from lock; run dotnet fsi build.fsx -- sources --refresh ${source.id} to accept the new repository/ref`);
+      throw new Error(`${source.id}: registry differs from lock; run ./build.sh sources --refresh ${source.id} to accept the new repository/ref`);
     }
     const ref = !refresh && previous ? previous.revision : source.ref;
     if (!ref || typeof ref !== 'string' || ref.startsWith('-')) throw new Error(`${source.id}: invalid source ref`);

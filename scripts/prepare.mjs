@@ -28,6 +28,6 @@ try {
     await writeBuildInputs(metadata);
     await prepareLiveExampleAssets({ root, metadata });
     await writeFile(path.join(root, '.generated/watch-roots.json'), JSON.stringify([...watchFolders(metadata), root]));
-    console.log(`Prepared ${metadata.sources.length} repository collections through Partas.Build.`);
-  } else throw new Error('Preparation is an internal Partas.Build helper; use dotnet fsi build.fsx -- docs.');
+    console.log(`Prepared ${metadata.sources.length} repository collections.`);
+  } else throw new Error('Preparation is an internal Ranvier.Build helper; use ./build.sh docs.');
 } catch (error) { console.error(error.message); process.exitCode = 1; }

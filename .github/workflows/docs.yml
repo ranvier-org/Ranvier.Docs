@@ -26,7 +26,8 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - run: dotnet fsi build.fsx -- verify --report .artifacts/verification.json
+      - uses: ./.github/actions/cache-build
+      - run: ./build.sh verify --report .artifacts/verification.json
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
