@@ -6,20 +6,29 @@ Existing repository sites remain in place until a separate migration. Building t
 
 ## Start
 
-Install Git, Node 26 or newer and the .NET SDK selected by `global.json`. Partas.Build drives the authoring workflow and automatically restores internal npm dependencies and pinned .NET tools.
+Install Python 3, a native C++ toolchain, Git, Node 26 or newer and the .NET SDK selected by
+`global.json`. Ranvier.Build drives the authoring workflow and automatically restores internal npm
+dependencies and pinned .NET tools.
 
 ```sh
-dotnet fsi build.fsx -- docs
+./build.sh docs
 ```
 
-This acquires locked sources, prepares imports, compiles examples, bundles assets, builds the site and checks links. Preview and ordinary builds do not run the full test suite. For the full Node/F#/theme/metadata/link/browser acceptance gate, run `dotnet fsi build.fsx -- verify`; it installs Chromium automatically.
+Use `.\build.cmd docs` on Windows. The first launch compiles the native build driver.
 
-`dotnet fsi build.fsx -- sources` acquires registered public repositories into `.sources/` and records exact revisions in `sources.lock.json`. Repeated runs reuse that lock. Use `--refresh core,view,css` to update selected sources, or `--refresh all` to deliberately update every source.
+This acquires locked sources, prepares imports, compiles examples, bundles assets, builds the site
+and checks links. Preview and ordinary builds do not run the full test suite. For the full
+Node/F#/theme/metadata/link/browser acceptance gate, run `./build.sh verify`; it installs Chromium
+automatically.
+
+`./build.sh sources` acquires registered public repositories into `.sources/` and records exact
+revisions in `sources.lock.json`. Repeated runs reuse that lock. Use `--refresh core,view,css` to
+update selected sources, or `--refresh all` to deliberately update every source.
 
 For a local authoring checkout:
 
 ```sh
-dotnet fsi build.fsx -- docs --watch --source view=../Ranvier.View
+./build.sh docs --watch --source view=../Ranvier.View
 ```
 
 An ordinary new repository needs one entry in [sources.json](sources.json). Its `docs/content/` and optional `docs/static/` are picked up automatically. An optional `docs/ranvier-docs.json` controls sections, titles, landing pages, additional examples and assets.
@@ -40,4 +49,5 @@ An ordinary new repository needs one entry in [sources.json](sources.json). Its 
 - [Migration, redirects and rollback](docs/content/migration.md)
 - [Diagnostics and troubleshooting](docs/content/troubleshooting.md)
 
-Run `dotnet fsi build.fsx -- test` for the complete Node test suite. Focused suites and the full acceptance gate are documented in the guide.
+Run `./build.sh test` for the complete Node test suite. Focused suites and the full acceptance gate
+are documented in the guide.

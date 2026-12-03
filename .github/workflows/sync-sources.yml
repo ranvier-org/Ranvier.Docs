@@ -31,10 +31,11 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - uses: ./.github/actions/cache-build
       - name: Refresh source lock
         env:
           REFRESH_TARGET: ${{ inputs.sources || 'all' }}
-        run: dotnet fsi --exec build.fsx -- sources --refresh "$REFRESH_TARGET"
+        run: ./build.sh sources --refresh "$REFRESH_TARGET"
       - name: Check for lock updates
         id: diff
         run: |
@@ -45,7 +46,7 @@ jobs:
           fi
       - name: Verify updated documentation cohort
         if: steps.diff.outputs.changed == 'true'
-        run: dotnet fsi --exec build.fsx -- verify --report .artifacts/verification.json
+        run: ./build.sh verify --report .artifacts/verification.json
       - name: Open or update lock refresh pull request
         if: steps.diff.outputs.changed == 'true'
         env:
@@ -64,6 +65,6 @@ jobs:
           git push --force-with-lease="refs/heads/$branch:$tip" origin "$branch"
           existing="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$existing" ]; then
-            pr_url="$(gh pr create --base main --head "$branch" --title "chore: refresh locked documentation source revisions" --body "Automated refresh of \`sources.lock.json\` verified against \`dotnet fsi build.fsx -- verify\`.")"
+            pr_url="$(gh pr create --base main --head "$branch" --title "chore: refresh locked documentation source revisions" --body "Automated refresh of \`sources.lock.json\` verified against \`./build.sh verify\`.")"
             gh pr merge --auto --squash "$pr_url" || true
           fi

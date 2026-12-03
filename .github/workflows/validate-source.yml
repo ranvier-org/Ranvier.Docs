@@ -34,16 +34,16 @@ jobs:
           node-version: '26'
           cache: npm
           cache-dependency-path: ranvier-docs/package-lock.json
-      - name: Install validator dependencies
-        working-directory: ranvier-docs
-        run: npm ci --no-audit --no-fund
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: ranvier-docs/global.json
       - name: Validate repository documentation
         env:
           INPUT_ID: ${{ inputs.id }}
           INPUT_CONTENT: ${{ inputs.content }}
           INPUT_MANIFEST: ${{ inputs.manifest }}
         run: |
-          args=(--repo target-repo --manifest "$INPUT_MANIFEST")
+          args=(--repo "$GITHUB_WORKSPACE/target-repo" --manifest "$INPUT_MANIFEST")
           if [ -n "$INPUT_ID" ]; then args+=(--id "$INPUT_ID"); fi
           if [ -n "$INPUT_CONTENT" ]; then args+=(--content "$INPUT_CONTENT"); fi
-          node ranvier-docs/scripts/validate-repo.mjs "${args[@]}"
+          ./ranvier-docs/build.sh validate-source "${args[@]}"

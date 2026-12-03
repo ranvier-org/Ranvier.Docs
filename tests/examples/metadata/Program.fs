@@ -1,6 +1,4 @@
-#r "nuget: Nacara.Core, 2.0.0-beta.6"
-#r "nuget: Mono.Cecil, 0.11.6"
-#load "../../src/Nacara.Plugin.Ranvier/LiveExampleMetadata.fs"
+module MetadataTests
 
 open System
 open System.IO
@@ -27,7 +25,7 @@ let raises name work =
     check name failed
 
 let assetsFile =
-    Path.GetFullPath (Path.Combine (__SOURCE_DIRECTORY__, "../../src/Ranvier.Docs.Site/obj/project.assets.json"))
+    Path.GetFullPath (Path.Combine (Environment.CurrentDirectory, "src/Ranvier.Docs.Site/obj/project.assets.json"))
 
 let references =
     [

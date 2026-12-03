@@ -19,7 +19,7 @@ async function required(file, directory = false) {
     const info = await stat(file);
     if (directory ? !info.isDirectory() : !info.isFile()) throw new Error(`Expected ${directory ? 'directory' : 'file'}: ${file}`);
   } catch (error) {
-    if (error.code === 'ENOENT') throw new Error(`Performance data input missing: ${file}; run dotnet fsi build.fsx -- sources first.`, { cause: error });
+    if (error.code === 'ENOENT') throw new Error(`Performance data input missing: ${file}; run ./build.sh sources first.`, { cause: error });
     throw error;
   }
 }

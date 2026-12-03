@@ -6,7 +6,10 @@ title: CI and publishing
 
 ## Build contract
 
-The central workflow checks out this host, installs the selected Node/.NET tooling and invokes the Partas.Build workflow. Partas.Build restores internal dependencies and pinned tools, acquires locked sources and runs the requested build or verification stages. It produces `output/` and provenance metadata as reviewable build artifacts. Authors use the same .NET entry point locally.
+The central workflow checks out this host, installs the selected Node/.NET tooling and invokes the
+Ranvier.Build workflow. Ranvier.Build restores internal dependencies and pinned tools, acquires
+locked sources and runs the requested build or verification stages. It produces `output/` and
+provenance metadata as reviewable build artifacts. Authors use the same .NET entry point locally.
 
 Library repositories are inputs. Their existing docs workflows remain untouched until migration. A central build does not change library packages or publish a new library version.
 
@@ -15,8 +18,8 @@ Library repositories are inputs. Their existing docs workflows remain untouched 
 `sources.json` expresses intended refs. `sources.lock.json` expresses the exact accepted revisions. A normal `sources` command or `docs` build uses the lock. To update and validate coordinated inputs:
 
 ```sh
-dotnet fsi build.fsx -- sources --refresh all
-dotnet fsi build.fsx -- verify
+./build.sh sources --refresh all
+./build.sh verify
 ```
 
 Review and commit the lock changes with any needed documentation/build changes. If a registration's repository or ref changes while its lock entry remains unchanged, acquisition fails and tells you to refresh. The lock is not silently discarded.
@@ -24,8 +27,8 @@ Review and commit the lock changes with any needed documentation/build changes. 
 To update only selected libraries and keep all other accepted revisions unchanged, name source ids after the refresh flag:
 
 ```sh
-dotnet fsi build.fsx -- sources --refresh view
-dotnet fsi build.fsx -- sources --refresh core,view,css
+./build.sh sources --refresh view
+./build.sh sources --refresh core,view,css
 ```
 
 Use `--refresh all` when intentionally updating every acquired source. The flag requires a value. Unknown ids are errors. Adding a new registration needs a normal fetch; existing locked inputs are retained.
@@ -33,7 +36,7 @@ Use `--refresh all` when intentionally updating every acquired source. The flag 
 The `core-performance` dataset pins the core repository's `perf-data` branch. A maintained build adapter runs the core's own performance-index generator against that snapshot, producing the ignored `docs/static/perf-data/` files used by its charts. This uses real recorded measurements and records the dataset revision. Refresh just that dataset when accepting newer history without updating library code:
 
 ```sh
-dotnet fsi build.fsx -- sources --refresh core-performance
+./build.sh sources --refresh core-performance
 ```
 
 Generated history is copied as static output by the ordinary importer. Do not edit the generated chart JSON as a data correction; correct the measurement source/generator or accept a different reviewed dataset snapshot.
@@ -48,7 +51,9 @@ Keep exact versions for the central host's own packages and tools. Avoid a devel
 
 ## Triggering rebuilds & downstream PR validation
 
-Pushes and pull requests in the central host run its workflow. Merging to `main` automatically verifies and deploys the shared site to GitHub Pages, while manual `workflow_dispatch` runs (`dotnet fsi build.fsx -- publish`) remain available on demand.
+Pushes and pull requests in the central host run its workflow. Merging to `main` automatically
+verifies and deploys the shared site to GitHub Pages, while manual `workflow_dispatch` runs
+(`./build.sh publish`) remain available on demand.
 
 The scheduled and dispatchable `sync-sources.yml` workflow (`repository_dispatch` type `docs-updated`, 6-hourly cron, or manual dispatch) refreshes `sources.lock.json`, runs the full `verify` gate, and opens an auto-merging pull request whenever upstream documentation revisions advance.
 

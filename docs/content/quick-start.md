@@ -6,12 +6,17 @@ title: Quick start
 
 ## Prerequisites
 
-Install Git, Node 26 or newer and the .NET SDK selected by this repository's `global.json`. Node is an internal compiler and bundler prerequisite, including for imported standalone View examples. Partas.Build automatically restores cached npm dependencies, NuGet packages and pinned .NET tools. Authors run the .NET commands below; no separate package installation is required. The build uses the public repositories listed in `sources.json`; reading public sources requires no personal token.
+Install Python 3, a native C++ toolchain, Git, Node 26 or newer and the .NET SDK selected by this
+repository's `global.json`. Node is an internal compiler and bundler prerequisite, including for
+imported standalone View examples. Ranvier.Build automatically restores cached npm dependencies,
+NuGet packages and pinned .NET tools. Authors run the .NET commands below; no separate package
+installation is required. The build uses the public repositories listed in `sources.json`; reading
+public sources requires no personal token.
 
 Clone this host, then build:
 
 ```sh
-dotnet fsi build.fsx -- docs
+./build.sh docs
 ```
 
 The first fetch resolves each configured branch and records its exact commit in `sources.lock.json`. Future fetches use those commits. Review and commit the lock when accepting an update. Source checkouts live in `.sources/<id>` and are disposable build inputs, but the acquisition command refuses to overwrite local changes in them.
@@ -19,7 +24,7 @@ The first fetch resolves each configured branch and records its exact commit in 
 ## Build the complete site
 
 ```sh
-dotnet fsi build.fsx -- docs
+./build.sh docs
 ```
 
 The build acquires locked sources, prepares the generated content tree, resolves library roots, compiles the shared example project, bundles assets, builds the F# host, runs Nacara and checks links. Published files are written to `output/`. The link check inspects those files, including anchors and local referenced assets, under the configured deployment base. An ordinary build does not run the full test suite.
@@ -29,13 +34,13 @@ The generated folders are implementation outputs. Edit source documentation, man
 ## Preview one local library with the coordinated dependencies
 
 ```sh
-dotnet fsi build.fsx -- docs --watch --source view=../Ranvier.View
+./build.sh docs --watch --source view=../Ranvier.View
 ```
 
 This selects a local View checkout and keeps other libraries at their acquired revisions. Use the same flag with `docs` or `prepare`. Repeat it for additional overrides:
 
 ```sh
-dotnet fsi build.fsx -- docs --source view=../Ranvier.View --source css=../Ranvier.Css
+./build.sh docs --source view=../Ranvier.View --source css=../Ranvier.Css
 ```
 
 Use `--local` when all optional `local` locations in the registry exist and are the intended inputs. A missing local checkout is an error; the importer does not silently substitute a different revision.
@@ -57,4 +62,7 @@ Then fetch sources and build. The default route is `/query/` beneath the site's 
 
 ## First verification
 
-Check the rendered landing page, a nested page, navigation, an internal link, an image and a working component example. For focused development, select a suite with `dotnet fsi build.fsx -- test --suite node` (or `examples`, `theme`, `metadata`, `browser`). Run `dotnet fsi build.fsx -- verify` explicitly for full acceptance; it restores browser tooling and runs all stages once. See [Preview and verification](preview.md).
+Check the rendered landing page, a nested page, navigation, an internal link, an image and a working
+component example. For focused development, select a suite with `./build.sh test --suite node` (or
+`examples`, `theme`, `metadata`, `browser`). Run `./build.sh verify` explicitly for full acceptance;
+it restores browser tooling and runs all stages once. See [Preview and verification](preview.md).
