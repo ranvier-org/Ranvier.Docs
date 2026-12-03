@@ -536,12 +536,15 @@ let main argv =
         workdir root
 
         command "format" {
-            bootstrap
+            stage "restore formatter" {
+                workdir (full "Build")
+                Cmd.exec "dotnet" [ "tool"; "restore" ]
+            }
 
             Dotnet.Stages.fantomas
                 {
-                    Root = root
-                    Paths = [ "Build" ]
+                    Root = full "Build"
+                    Paths = [ "." ]
                     BatchMaxChars = Dotnet.DefaultBatchMaxChars
                 }
         }
