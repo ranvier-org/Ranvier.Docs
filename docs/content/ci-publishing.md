@@ -62,7 +62,7 @@ Downstream library repositories can validate their `docs/ranvier-docs.json` mani
 ```yaml
 jobs:
   docs-check:
-    uses: ranvier-org/Ranvier.Docs/.github/workflows/validate-source.yml@main
+    uses: ranvier-org/Ranvier.Docs.NET/.github/workflows/validate-source.yml@main
 ```
 
 Before enabling publication, configure the repository's GitHub Pages source as GitHub Actions and its `github-pages` environment. Set `baseUrl` for the actual destination. A project site normally needs `/<repository-name>/`; a custom-domain root may use `/`. `origin` is the scheme/hostname without the path prefix.

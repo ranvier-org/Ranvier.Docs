@@ -190,7 +190,7 @@ test('plain Markdown receives staged title metadata without changing its source 
 
 test('legacy repository-site URLs in real HTML rebase while displayed examples stay unchanged', async t => {
   const f = await fixture(t, ['core']);
-  f.registry.sources[0].repository = 'ranvier-org/Ranvier';
+  f.registry.sources[0].repository = 'ranvier-org/Ranvier.NET';
   await writeFile(path.join(f.root, 'sources.json'), JSON.stringify(f.registry));
   const body = '# Assets\n<a href="/Ranvier/guide/start/#example">Start</a>\n<img src="/Ranvier/images/example.svg">\n\n![Markdown diagram](/Ranvier/images/chart.svg)\n[Open demo](/Ranvier/examples/demo/index.html)\n\n```html\n<img src="/Ranvier/literal.svg">\n```\n\n`<a href="/Ranvier/literal/">`\n';
   await f.put('core', 'docs/content/index.md', body);
@@ -319,17 +319,17 @@ test('rich manifests support nested sections, overview groups, directory globs, 
 
 test('full standalone GitHub Pages URLs, HTML repo links and directive hrefs rewrite while preserving external URLs', async t => {
   const f = await fixture(t, ['core', 'view']);
-  f.registry.sources[0].repository = 'ranvier-org/Ranvier';
-  f.registry.sources[1].repository = 'ranvier-org/Ranvier.View';
+  f.registry.sources[0].repository = 'ranvier-org/Ranvier.NET';
+  f.registry.sources[1].repository = 'ranvier-org/Ranvier.View.NET';
   await writeFile(path.join(f.root, 'sources.json'), JSON.stringify(f.registry));
   await f.put('view', 'docs/content/view/getting-started.md', '# Getting started\n## Try a component\n');
   const body = [
     '# Home',
-    '[Live](https://ranvier-org.github.io/Ranvier.View/view/getting-started/#try-a-component)',
-    '[Proofs](https://ranvier-org.github.io/Ranvier.View/proofs/)',
-    '[External app](https://ranvier-org.github.io/Ranvier.View/example/)',
+    '[Live](https://ranvier-org.github.io/Ranvier.View.NET/view/getting-started/#try-a-component)',
+    '[Proofs](https://ranvier-org.github.io/Ranvier.View.NET/proofs/)',
+    '[External app](https://ranvier-org.github.io/Ranvier.View.NET/example/)',
     '<a class="rv-card" href="repo:view/view/getting-started.md#try-a-component">Try</a>',
-    '<a class="rv-card" href="https://ranvier-org.github.io/Ranvier.View/">Views</a>',
+    '<a class="rv-card" href="https://ranvier-org.github.io/Ranvier.View.NET/">Views</a>',
     '::::cards',
     ':::card title="View Guide" href="repo:view/view/getting-started.md#try-a-component"',
     'Body copy.',
@@ -341,8 +341,8 @@ test('full standalone GitHub Pages URLs, HTML repo links and directive hrefs rew
   await f.prepare();
   const staged = await readFile(path.join(f.root, '.generated/content/core/index.md'), 'utf8');
   assert.match(staged, /\[Live\]\(\.\.\/view\/view\/getting-started\.md#try-a-component\)/);
-  assert.match(staged, /\[Proofs\]\(https:\/\/ranvier-org\.github\.io\/Ranvier\.View\/proofs\/\)/);
-  assert.match(staged, /\[External app\]\(https:\/\/ranvier-org\.github\.io\/Ranvier\.View\/example\/\)/);
+  assert.match(staged, /\[Proofs\]\(https:\/\/ranvier-org\.github\.io\/Ranvier\.View\.NET\/proofs\/\)/);
+  assert.match(staged, /\[External app\]\(https:\/\/ranvier-org\.github\.io\/Ranvier\.View\.NET\/example\/\)/);
   assert.match(staged, /<a class="rv-card" href="\/docs\/view\/view\/getting-started\/#try-a-component">Try<\/a>/);
   assert.match(staged, /<a class="rv-card" href="\/docs\/view\/">Views<\/a>/);
   assert.match(staged, /:::card title="View Guide" href="\/docs\/view\/view\/getting-started\/#try-a-component"/);

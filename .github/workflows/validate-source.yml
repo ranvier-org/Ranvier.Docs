@@ -27,7 +27,7 @@ jobs:
       - name: Check out Ranvier.Docs validator
         uses: actions/checkout@v7
         with:
-          repository: ranvier-org/Ranvier.Docs
+          repository: ranvier-org/Ranvier.Docs.NET
           path: ranvier-docs
       - uses: actions/setup-node@v7
         with:

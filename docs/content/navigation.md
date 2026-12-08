@@ -46,7 +46,7 @@ Without explicit `sections`, discovered Markdown (`.md`) and literate F# (`.fsx`
           "dir": "analyzers"
         },
         {
-          "link": "https://ranvier-org.github.io/Ranvier.View/proofs/",
+          "link": "https://ranvier-org.github.io/Ranvier.View.NET/proofs/",
           "title": "Formal proofs",
           "badge": "experimental"
         }

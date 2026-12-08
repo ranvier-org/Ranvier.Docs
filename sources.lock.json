@@ -2,62 +2,62 @@
   "version": 1,
   "sources": {
     "core": {
-      "repository": "ranvier-org/Ranvier",
+      "repository": "ranvier-org/Ranvier.NET",
       "ref": "master",
       "revision": "b8ee210dad43fcc2807f080a6e2523842d201359"
     },
     "persistence": {
-      "repository": "ranvier-org/Ranvier.Persistence",
+      "repository": "ranvier-org/Ranvier.Persistence.NET",
       "ref": "main",
       "revision": "77dc5f1b353044dc6210a7a803a35580bf0de436"
     },
     "barewire": {
-      "repository": "ranvier-org/Ranvier.BAREWire",
+      "repository": "ranvier-org/Ranvier.BAREWire.NET",
       "ref": "main",
       "revision": "da5d16d2428479016d5ea881b48e8485b63b709a"
     },
     "view": {
-      "repository": "ranvier-org/Ranvier.View",
+      "repository": "ranvier-org/Ranvier.View.NET",
       "ref": "main",
       "revision": "de6795d6f9f695fbd99a6c5b32e265f45e2fa26c"
     },
     "css": {
-      "repository": "ranvier-org/Ranvier.Css",
+      "repository": "ranvier-org/Ranvier.Css.NET",
       "ref": "main",
       "revision": "c2fb26ed1511254ed19d1949c1934119179556d0"
     },
     "anime": {
-      "repository": "ranvier-org/Ranvier.Anime",
+      "repository": "ranvier-org/Ranvier.Anime.NET",
       "ref": "main",
       "revision": "d88ed059eb09b2451673aafb5a5c9c3653b312f7"
     },
     "keyboard": {
-      "repository": "ranvier-org/Ranvier.Keyboard",
+      "repository": "ranvier-org/Ranvier.Keyboard.NET",
       "ref": "main",
       "revision": "1931bbfab57ec764da89fd992c66e2eeced10a51"
     },
     "webcore": {
-      "repository": "ranvier-org/Ranvier.WebCore",
+      "repository": "ranvier-org/Ranvier.WebCore.NET",
       "ref": "main",
       "revision": "8506b821ad8940892d28db66027b258f5b39e05f"
     },
     "terminal": {
-      "repository": "ranvier-org/Ranvier.Terminal",
+      "repository": "ranvier-org/Ranvier.Terminal.NET",
       "ref": "main",
       "revision": "300b96b45b318c858e4482c8044564e146f8d4b7"
     },
     "wgpu": {
-      "repository": "ranvier-org/Ranvier.Wgpu",
+      "repository": "ranvier-org/Ranvier.Wgpu.NET",
       "ref": "main",
       "revision": "5774808fe48140bc7acdbc26d715ef653df995bb"
     },
     "d5": {
-      "repository": "ranvier-org/Ranvier.D5",
+      "repository": "ranvier-org/Ranvier.D5.NET",
       "ref": "main",
       "revision": "11e3475bf92a0cc627477f35840c63ed4b2faeb4"
     },
     "examples": {
-      "repository": "ranvier-org/Ranvier.Examples",
+      "repository": "ranvier-org/Ranvier.Examples.NET",
       "ref": "main",
       "revision": "ffd10d56dc198f08323e1e7adef1672d31f91582"
     },
@@ -72,7 +72,7 @@
       "revision": "b04b446fd46543551d61b023e9eea0683246e33b"
     },
     "core-performance": {
-      "repository": "ranvier-org/Ranvier",
+      "repository": "ranvier-org/Ranvier.NET",
       "ref": "perf-data",
       "revision": "c6ac83ac950d740379c98afc18b442ae8871e2d0"
     }

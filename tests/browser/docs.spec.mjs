@@ -117,8 +117,8 @@ test('repository navigation and original source edit links retain their identiti
   await view.click();
   await expect(page).toHaveURL(/\/view\/$/);
   await page.goto('view/view/getting-started/');
-  await expect(page.locator('a[href*="github.com/ranvier-org/Ranvier.View/edit/"]')).toHaveCount(1);
-  await expect(page.locator('a[href*="github.com/ranvier-org/Ranvier.View/edit/"]')).toHaveAttribute('href', /docs\/content\/view\/getting-started\.md$/);
+  await expect(page.locator('a[href*="github.com/ranvier-org/Ranvier.View.NET/edit/"]')).toHaveCount(1);
+  await expect(page.locator('a[href*="github.com/ranvier-org/Ranvier.View.NET/edit/"]')).toHaveAttribute('href', /docs\/content\/view\/getting-started\.md$/);
   await expect(page.locator('body')).toHaveAttribute('data-section', 'view');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('main')).toBeVisible();
@@ -179,7 +179,7 @@ test('the shared splash landing page, categorized navbar, hierarchical menus, AP
   await page.goto('core/guide/aggregates/');
   await expect(page.locator('main h1')).toHaveText('Aggregates');
   await expect(page.locator('.nacara-sidebar details').first()).toBeAttached();
-  await expect(page.locator('.nacara-edit-link')).toHaveAttribute('href', /github\.com\/ranvier-org\/Ranvier\/edit\/master\//);
+  await expect(page.locator('.nacara-edit-link')).toHaveAttribute('href', /github\.com\/ranvier-org\/Ranvier\.NET\/edit\/master\//);
 
   await page.goto('view/view/getting-started/');
   const firstSidebarLink = await page.locator('.nacara-sidebar > .nacara-sidebar__list a').first().textContent();
