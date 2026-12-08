@@ -117,8 +117,8 @@ test('repository navigation and original source edit links retain their identiti
   await view.click();
   await expect(page).toHaveURL(/\/view\/$/);
   await page.goto('view/view/getting-started/');
-  await expect(page.locator('a[href*="github.com/ranvier-org/Ranvier.View/edit/"]')).toHaveCount(1);
-  await expect(page.locator('a[href*="github.com/ranvier-org/Ranvier.View/edit/"]')).toHaveAttribute('href', /docs\/content\/view\/getting-started\.md$/);
+  await expect(page.locator('a[href*="github.com/ranvier-org/Ranvier.View.NET/edit/"]')).toHaveCount(1);
+  await expect(page.locator('a[href*="github.com/ranvier-org/Ranvier.View.NET/edit/"]')).toHaveAttribute('href', /docs\/content\/view\/getting-started\.md$/);
   await expect(page.locator('body')).toHaveAttribute('data-section', 'view');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('main')).toBeVisible();

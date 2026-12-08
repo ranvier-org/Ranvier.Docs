@@ -110,7 +110,7 @@ let tests =
                             {
                               "kind": "link",
                               "title": "Proofs",
-                              "url": "https://ranvier-org.github.io/Ranvier/proofs/",
+                              "url": "https://ranvier-org.github.io/Ranvier.NET/proofs/",
                               "badge": "experimental"
                             }
                           ]
@@ -144,7 +144,7 @@ let tests =
                     Expect.equal child.Entry (MenuPage "core:analyzers/ran001.md") "Group child mapped."
                     Expect.equal groupItem.Badge (Some { Label = "New"; Kind = "new" }) "Group badge mapped."
                 | other -> failtestf "Expected MenuGroup, got %A" other
-                Expect.equal linkItem.Entry (MenuLink("Proofs", "https://ranvier-org.github.io/Ranvier/proofs/")) "External MenuLink mapped."
+                Expect.equal linkItem.Entry (MenuLink("Proofs", "https://ranvier-org.github.io/Ranvier.NET/proofs/")) "External MenuLink mapped."
                 Expect.equal linkItem.Badge (Some { Label = "Experimental"; Kind = "experimental" }) "Link badge mapped."
             | other -> failtestf "Unexpected menu shape: %A" other
 

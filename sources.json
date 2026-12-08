@@ -9,7 +9,7 @@
       "id": "core",
       "category": "Core & Reactive",
       "title": "Reactive core",
-      "repository": "ranvier-org/Ranvier",
+      "repository": "ranvier-org/Ranvier.NET",
       "ref": "master",
       "local": "../Ranvier"
     },
@@ -17,7 +17,7 @@
       "id": "persistence",
       "category": "Core & Reactive",
       "title": "Persistence",
-      "repository": "ranvier-org/Ranvier.Persistence",
+      "repository": "ranvier-org/Ranvier.Persistence.NET",
       "ref": "main",
       "local": "../Ranvier.Persistence"
     },
@@ -25,7 +25,7 @@
       "id": "barewire",
       "category": "Core & Reactive",
       "title": "BAREWire",
-      "repository": "ranvier-org/Ranvier.BAREWire",
+      "repository": "ranvier-org/Ranvier.BAREWire.NET",
       "ref": "main",
       "local": "../Ranvier.BAREWire"
     },
@@ -33,7 +33,7 @@
       "id": "view",
       "category": "Views & Styling",
       "title": "Views and motion",
-      "repository": "ranvier-org/Ranvier.View",
+      "repository": "ranvier-org/Ranvier.View.NET",
       "ref": "main",
       "local": "../Ranvier.View",
       "defaults": {
@@ -48,7 +48,7 @@
       "id": "css",
       "category": "Views & Styling",
       "title": "Typed CSS",
-      "repository": "ranvier-org/Ranvier.Css",
+      "repository": "ranvier-org/Ranvier.Css.NET",
       "ref": "main",
       "local": "../Ranvier.Css"
     },
@@ -56,7 +56,7 @@
       "id": "anime",
       "category": "Views & Styling",
       "title": "Animation",
-      "repository": "ranvier-org/Ranvier.Anime",
+      "repository": "ranvier-org/Ranvier.Anime.NET",
       "ref": "main",
       "local": "../Ranvier.Anime"
     },
@@ -64,7 +64,7 @@
       "id": "keyboard",
       "category": "Views & Styling",
       "title": "Keyboard",
-      "repository": "ranvier-org/Ranvier.Keyboard",
+      "repository": "ranvier-org/Ranvier.Keyboard.NET",
       "ref": "main",
       "local": "../Ranvier.Keyboard"
     },
@@ -73,7 +73,7 @@
       "category": "Platform & Graphics",
       "title": "WebCore host",
       "description": "Native cross-platform HTML/CSS/SVG layout, rendering, accessibility, and SDL3 windowing host.",
-      "repository": "ranvier-org/Ranvier.WebCore",
+      "repository": "ranvier-org/Ranvier.WebCore.NET",
       "ref": "main",
       "local": "../Ranvier.WebCore",
       "content": "docs"
@@ -82,7 +82,7 @@
       "id": "terminal",
       "category": "Platform & Graphics",
       "title": "Terminal UI",
-      "repository": "ranvier-org/Ranvier.Terminal",
+      "repository": "ranvier-org/Ranvier.Terminal.NET",
       "ref": "main",
       "local": "../Ranvier.Terminal"
     },
@@ -90,7 +90,7 @@
       "id": "wgpu",
       "category": "Platform & Graphics",
       "title": "WebGPU 3D (Wgpu)",
-      "repository": "ranvier-org/Ranvier.Wgpu",
+      "repository": "ranvier-org/Ranvier.Wgpu.NET",
       "ref": "main",
       "local": "../Ranvier.Wgpu"
     },
@@ -98,7 +98,7 @@
       "id": "d5",
       "category": "Platform & Graphics",
       "title": "Data visualization (D5)",
-      "repository": "ranvier-org/Ranvier.D5",
+      "repository": "ranvier-org/Ranvier.D5.NET",
       "ref": "main",
       "local": "../Ranvier.D5"
     },
@@ -106,7 +106,7 @@
       "id": "examples",
       "category": "Tooling & Guides",
       "title": "Application workflows",
-      "repository": "ranvier-org/Ranvier.Examples",
+      "repository": "ranvier-org/Ranvier.Examples.NET",
       "ref": "main",
       "local": "../Ranvier.Examples"
     },
@@ -130,14 +130,14 @@
       "id": "docs",
       "category": "Tooling & Guides",
       "title": "Documentation authoring",
-      "repository": "ranvier-org/Ranvier.Docs",
+      "repository": "ranvier-org/Ranvier.Docs.NET",
       "ref": "main",
       "self": true
     },
     {
       "id": "core-performance",
       "kind": "dataset",
-      "repository": "ranvier-org/Ranvier",
+      "repository": "ranvier-org/Ranvier.NET",
       "ref": "perf-data"
     }
   ]

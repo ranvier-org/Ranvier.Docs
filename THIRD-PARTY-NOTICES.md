@@ -4,6 +4,6 @@ The theme configuration, navigation components, front-matter decoding, icons, CS
 
 This adaptation replaces Feliz markup with Ranvier.View server rendering, represents the stylesheet as Ranvier.Css rules, and packages ready-to-use JavaScript without a Node build. Nacara-related class names and data attributes are preserved for behavior compatibility.
 
-The shared example compiler, map authoring/model/runtime and associated regression fixtures are adapted from ranvier-org/Ranvier's documentation infrastructure, copyright 2026 Shayan Habibi, under the MIT license supplied in LICENSE. The initial import preserved the local Ranvier documentation implementation based on acb01655854744217a2073d633bdf7dc9ab6b88f, with central-host dependency and workspace adaptations made on 2026-10-28.
+The shared example compiler, map authoring/model/runtime and associated regression fixtures are adapted from ranvier-org/Ranvier.NET's documentation infrastructure, copyright 2026 Shayan Habibi, under the MIT license supplied in LICENSE. The initial import preserved the local Ranvier documentation implementation based on acb01655854744217a2073d633bdf7dc9ab6b88f, with central-host dependency and workspace adaptations made on 2026-10-28.
 
 Editable examples include Anime.js 4.5.0 by Julien Garnier, licensed under MIT. Its upstream LICENSE.md is copied beside the locally served runtime modules under assets/live-example/vendor/animejs/. Other packaged browser/compiler assets retain the notices supplied by their upstream packages.

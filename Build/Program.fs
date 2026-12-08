@@ -677,7 +677,7 @@ let main argv =
                         "run"
                         "docs.yml"
                         "--repo"
-                        "ranvier-org/Ranvier.Docs"
+                        "ranvier-org/Ranvier.Docs.NET"
                         "--ref"
                         "main"
                         "-f"
