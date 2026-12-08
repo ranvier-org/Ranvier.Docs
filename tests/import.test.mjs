@@ -341,8 +341,8 @@ test('full standalone GitHub Pages URLs, HTML repo links and directive hrefs rew
   await f.prepare();
   const staged = await readFile(path.join(f.root, '.generated/content/core/index.md'), 'utf8');
   assert.match(staged, /\[Live\]\(\.\.\/view\/view\/getting-started\.md#try-a-component\)/);
-  assert.match(staged, /\[Proofs\]\(https:\/\/ranvier-org\.github\.io\/Ranvier\.View\/proofs\/\)/);
-  assert.match(staged, /\[External app\]\(https:\/\/ranvier-org\.github\.io\/Ranvier\.View\/example\/\)/);
+  assert.match(staged, /\[Proofs\]\(https:\/\/ranvier-org\.github\.io\/Ranvier\.View\.NET\/proofs\/\)/);
+  assert.match(staged, /\[External app\]\(https:\/\/ranvier-org\.github\.io\/Ranvier\.View\.NET\/example\/\)/);
   assert.match(staged, /<a class="rv-card" href="\/docs\/view\/view\/getting-started\/#try-a-component">Try<\/a>/);
   assert.match(staged, /<a class="rv-card" href="\/docs\/view\/">Views<\/a>/);
   assert.match(staged, /:::card title="View Guide" href="\/docs\/view\/view\/getting-started\/#try-a-component"/);

@@ -179,7 +179,7 @@ test('the shared splash landing page, categorized navbar, hierarchical menus, AP
   await page.goto('core/guide/aggregates/');
   await expect(page.locator('main h1')).toHaveText('Aggregates');
   await expect(page.locator('.nacara-sidebar details').first()).toBeAttached();
-  await expect(page.locator('.nacara-edit-link')).toHaveAttribute('href', /github\.com\/ranvier-org\/Ranvier\/edit\/master\//);
+  await expect(page.locator('.nacara-edit-link')).toHaveAttribute('href', /github\.com\/ranvier-org\/Ranvier\.NET\/edit\/master\//);
 
   await page.goto('view/view/getting-started/');
   const firstSidebarLink = await page.locator('.nacara-sidebar > .nacara-sidebar__list a').first().textContent();

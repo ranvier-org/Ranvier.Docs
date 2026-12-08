@@ -637,13 +637,19 @@ function rewriteLinks(text, source, file, sources, pageText, baseUrl, origin = '
     if (localPath === baseUrl || sources.some(candidate => localPath === baseUrl + candidate.route || localPath.startsWith(baseUrl + candidate.route + '/'))) {
       return null;
     }
+    // A source's site path is its repository name; sites published before the rename to <Repo>.NET used <Repo>.
+    const sitePrefixes = candidate => {
+      const name = candidate.repository.split('/')[1];
+      const former = name.replace(/\.NET$/, '');
+      return former === name ? ['/' + name] : ['/' + name, '/' + former];
+    };
+    let prefix = null;
     const destination = sources.find(candidate => {
-      const prefix = '/' + candidate.repository.split('/')[1];
-      return localPath === prefix || localPath.startsWith(prefix + '/');
+      prefix = sitePrefixes(candidate).find(p => localPath === p || localPath.startsWith(p + '/')) ?? null;
+      return prefix !== null;
     });
     if (!destination) return null;
     const repoName = destination.repository.split('/')[1];
-    const prefix = '/' + repoName;
     const rest = localPath.slice(prefix.length).replace(/^\//, '');
     if ((rest === 'proofs' || rest.startsWith('proofs/')) && !destination.pages.some(p => p.path.startsWith('proofs/'))) {
       return isAbsoluteOrigin ? null : `${cleanOrigin}/${repoName}/${rest}`;
